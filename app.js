@@ -3,14 +3,14 @@
 const signals = {
   metrics: {
     kicker: 'METRICS / CARDINALITY', title: 'Find the dimensions behind the growth.',
-    description: 'Explore estimated OTLP series, attribute cardinality and metric structure. See which dimensions deserve a closer look before they reach your backend.',
+    description: 'Explore estimated OTLP series, attribute cardinality, and metric structure. See which dimensions contribute most to estimated series.',
     features: ['Estimated unique series per metric', 'Attribute and resource key breakdowns', 'Scoped findings in Metric Report'],
     image: 'assets/active-series.jpg', label: 'OCC / ACTIVE SERIES',
     alt: 'OCC Active Series view showing estimates for seven synthetic demo metrics'
   },
   traces: {
     kicker: 'TRACES / OPERATIONS', title: 'Look beyond the span count.',
-    description: 'Explore span operations, services and attribute keys. Use Trace Patterns to group span-name structure and investigate unexpected variation in your instrumentation.',
+    description: 'Explore span operations, services and attribute keys. Use Trace Patterns to group recurring span names and investigate unexpected variations.',
     features: ['Span operations and sample counts', 'Attribute cardinality per operation', 'Span-name pattern detection'],
     image: 'assets/traces.jpg', label: 'OCC / TRACES',
     alt: 'OCC Traces view showing four synthetic demo span operations across five services'
@@ -51,8 +51,8 @@ function activateSignal(name, focus = false) {
 }
 
 const installMethods = {
-  brew: { code: 'brew install fiddeb/tap/occ\nocc', note: 'Homebrew on macOS and Linux. Or choose a binary for your platform below.' },
-  binary: { code: '# Example: macOS Apple Silicon, after extracting\nchmod +x otlp_cardinality_checker-darwin-arm64\n./otlp_cardinality_checker-darwin-arm64', note: 'Use the filename for your platform. On Windows, run the downloaded .exe from PowerShell; on macOS or Linux, run the extracted binary in Terminal.' }
+  brew: { code: 'brew install fiddeb/tap/occ\nocc', note: 'Install with Homebrew on macOS or Linux, or download the binary for your platform below.' },
+  binary: { code: '# Example: macOS Apple Silicon, after extracting\nchmod +x otlp_cardinality_checker-darwin-arm64\n./otlp_cardinality_checker-darwin-arm64', note: 'Use the filename for your platform. On Windows, run the downloaded .exe from PowerShell. On macOS or Linux, run the extracted binary from a terminal.' }
 };
 
 function activateInstall(name, focus = false) {
